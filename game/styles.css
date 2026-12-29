@@ -1,0 +1,19 @@
+/* NEON HOUSE shell: the whole rink is one 1280x720 canvas, letterboxed on near-black. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #04060a; }
+body {
+  display: grid; place-items: center; overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #dfe8f2;
+  background:
+    radial-gradient(900px 480px at 78% 42%, rgba(255, 45, 120, .10), transparent 60%),
+    radial-gradient(900px 520px at 16% 30%, rgba(166, 255, 0, .08), transparent 60%),
+    #04060a;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+#rink {
+  display: block; width: 100%; height: 100%; border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .75), 0 0 0 1px rgba(140, 170, 210, .14);
+  cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#fallback { position: absolute; inset: auto 0 8px; text-align: center; color: #7d8ea3; font-size: 14px; }
+#stage.ready #fallback { display: none; }
